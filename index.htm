@@ -1,0 +1,114 @@
+<!---Guss number project in DOM-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gussnumber</title>
+    <style>
+
+        body{
+       
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            background-image: linear-gradient(to top, #30cfd0 0%, #330867 100%);
+            
+        }
+
+        .box{
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(255, 255, 255, 0.3);
+            background-image: linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%);
+            color: rgb(2, 40, 79);
+            width: 300px;
+            height:300px;
+            padding: 40px;
+            
+        }
+
+        .box input{
+            padding: 10px;
+            border-radius: 5px;
+            margin-left: 15px;
+        }
+
+        .box button{
+            padding: 9px;
+            border-radius: 4.5px;
+            background-color: crimson;
+         
+        }
+
+        .box p{
+            text-align: center;
+            align-items: center;
+        }
+
+        .box h1{
+            text-align: center;
+            color: rgb(2, 35, 2);
+            font-size: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+    <h1>Guss the Number 1-10</h1>
+
+<input id="gussnumber" placeholder="Enter The Number">
+
+<button onclick="Check()">click</button>
+
+<p id="result">You are Right/Wrong</p>
+
+<p id="Score">SCORE : 10</p>
+    </div>
+</body>
+</html>
+
+
+
+<script>
+   // selcting the id
+var gussnumber = document.getElementById("gussnumber")
+var result = document.getElementById("result")
+var point=document.getElementById("Score")
+//number generate
+var randomNumber = Math.floor(Math.random()*10)+1;
+
+var total =10
+
+
+function Check(){
+    var EnterNumber = gussnumber.value
+
+    
+/// number correct ahhnu check panna
+    if(randomNumber==EnterNumber){
+
+   
+        result.style.color = "green"
+        result.textContent="Right✅"
+        alert("You are WON🥳")
+        Score.style.color="orange"
+
+
+    }
+    else{
+        total--
+         Score.textContent="SCORE : "+total
+        result.textContent="Wrong❌"
+        result.style.color="red"
+
+        
+    }
+    if(total===0){
+        alert("Sollimudinchuthu👋🏻"+"The Number Was :"+randomNumber)
+       
+        
+    }
+}
+</script>
